@@ -1,5 +1,11 @@
 # Phase 6 — Video hosting decision (DECIDED)
 
+> **Superseded — November 2026.** Bunny Stream was removed from the codebase
+> (`tutorials/providers/bunny.py` and the upload command are gone). The shipped
+> providers are **YouTube** (unlisted, privacy-enhanced embed) and **Plain URL**
+> (unsigned, dev/preview only). This page is kept as the record of the original
+> decision and of the options that were compared.
+
 > **Decision recorded (user-approved via structured questions, October 2026):**
 > **Bunny Stream**, signed-token protection only (no DRM), scale ~20 h / ≤100
 > viewers. Account/key provisioning was approved with consent — keys are stored

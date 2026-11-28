@@ -5,9 +5,15 @@ content, not for developers — the code side is in
 [PHASE6_VIDEO_HOSTING_OPTIONS.md](PHASE6_VIDEO_HOSTING_OPTIONS.md) and
 [HANDOVER.md](HANDOVER.md).
 
+> **Superseded — Bunny Stream was removed from the project (November 2026).**
+> The only providers now are **YouTube** (unlisted, privacy-enhanced embed) and
+> **Plain URL** (a file or manifest you host yourself); there is no upload box.
+> This page is kept as a record of the Bunny setup described below. For the
+> current steps see [OPERATIONS_MANUAL_BN.md](OPERATIONS_MANUAL_BN.md) §3.
+>
 > **The video file never touches this server.** Django stores only the title,
 > length and the provider's *video id*. Encoding, storage and delivery all
-> happen on Bunny Stream. That keeps the cPanel account well inside its disk
+> happen on the video host. That keeps the cPanel account well inside its disk
 > quota and means a 2 GB recording is no different to the site than a 20 MB one.
 
 ---
@@ -20,7 +26,7 @@ content, not for developers — the code side is in
 | The **library ID** | Stream → your library → the number in the URL / settings |
 | The **management API key** | Stream → your library → API (only for uploads from the dashboard) |
 | The library's **token key** | Stream → your library → Security (only for signing playback) |
-| A staff account on the site | An existing staff member approves you |
+| A staff account on the site | An existing staff member creates it in `/admin/` |
 
 The site reads three environment variables and nothing else:
 
@@ -214,10 +220,11 @@ account (searchable) with one Grant/Revoke button per person, and keeps you on
 the page after each click.
 
 > Grants can be prepared for a draft too, but nothing plays until the tutorial
-> is published, the account is approved, and a video is attached.
+> is published and a video is attached.
 
-Accounts also need to be **approved** before any grant is usable; the pending
-queue is on the dashboard overview.
+Accounts are created **approved** (registration is open), so grants are only
+needed in the opt-in strict mode (`TUTORIALS_REQUIRE_GRANTS=1`). An account set
+to Pending/Rejected can not play anything, grant or not.
 
 Revocation takes effect on the next play attempt. A player that is already
 streaming keeps working until its signed link expires (1 hour).
@@ -277,7 +284,7 @@ Progress per account is visible on **Dashboard → Users → (account) → Progr
 - [ ] Tutorial has a title, category and **duration in seconds**
 - [ ] Video attached: uploaded from the form (Option A), or provider is
       **Bunny Stream** with the **GUID** pasted in the reference (no `https://`)
-- [ ] Tested with a granted, approved account — video actually plays
+- [ ] Tested with a signed-in account — video actually plays
 - [ ] Thumbnail uploaded, or a deliberate decision to ship without one
 - [ ] `is_published` ticked
 - [ ] Access granted to the right people (per tutorial or all-library)

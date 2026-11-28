@@ -8,10 +8,12 @@ authorized here and nowhere else (Phase 1 §6 rule):
     AND (whole library open to approved accounts OR
          user.access_all_tutorials OR a grant row exists)
 
-The library defaults to *open to approved accounts*: approving a person is the
-only manual step. The stricter per-tutorial model is still fully implemented
-and can be switched back on with `TUTORIALS_REQUIRE_GRANTS=1`; the dashboard
-grant tools and the `access_all_tutorials` flag keep working in either mode.
+The library defaults to *open to approved accounts*, and new accounts are
+created approved — so there is **no manual step at all** before a visitor can
+watch. Approval remains a lock staff can apply (Pending/Rejected). The stricter
+per-tutorial model is still fully implemented and can be switched back on with
+`TUTORIALS_REQUIRE_GRANTS=1`; the dashboard grant tools and the
+`access_all_tutorials` flag keep working in either mode.
 
 Templates may *hide* links this rule would deny, but hiding is cosmetic:
 the backend re-checks on every request. Revoking a grant row denies the very

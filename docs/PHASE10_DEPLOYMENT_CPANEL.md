@@ -225,12 +225,12 @@ Then, from your own machine:
 | `curl -I http://example.com/` | `301` to `https://` |
 | `curl -I https://example.com/static/css/site-a11y.css` | `200 text/css` |
 | `curl -s https://example.com/robots.txt` | not required; 404 is fine |
-| `/accounts/register/` → submit | account created as *pending*, no tutorial access |
+| `/accounts/register/` → submit | account created **approved**; signing in opens published tutorials immediately |
 | `/accounts/login/` as a normal user, then `/dashboard/` | **403** |
 | `/dashboard/` as staff | dashboard loads |
 | `/tutorials/` | catalog page (empty until tutorials exist) |
 | `/media/` (bare) | **404** — must never list files |
-| Playback on a published+granted tutorial | player loads if Bunny env is set; otherwise a 503 with `provider_not_configured` |
+| Playback on a published tutorial | `POST /tutorials/<slug>/authorize/` → `201` (`provider` = `youtube` or `url`); an unset provider answers `503 provider_not_configured` |
 
 The CSRF cookie is `Secure` in production: **logins only work over HTTPS**.
 If HTTPS is not live yet, set `DJANGO_SSL_REDIRECT=0` temporarily *and* expect

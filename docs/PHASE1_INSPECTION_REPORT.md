@@ -141,7 +141,9 @@ All internal links converted to `{% url %}`; original slugs preserved wherever a
 - **Option A (recommended): custom user model** `accounts.User(AbstractUser)` with `approval_status ∈ {pending, approved, rejected}`, `approved_by/at`, `access_all_tutorials` flag. Standard Django guidance for a greenfield project; must be defined **before the first migration**. Still entirely built-in `django.contrib.auth` machinery (forms, views, permissions, admin) — not a custom auth system.
 - **Option B: stock `auth.User` + `accounts.Profile`** (OneToOne with the same fields). Zero migration-order risk, slightly clunkier checks.
 
-**Lifecycle (either option):** register → account created `pending` → user **may log in** but sees a clear "awaiting approval" state and no tutorial access → staff reviews in dashboard → approve/reject (audit-logged) → approved + active users get tutorial access **only per the permission rules below**. Staff-only approval controls; no self-service approval path anywhere.
+**Lifecycle (either option), as built:** register → account created **`approved`** → user signs in and can watch every published tutorial at once; no staff step and no per-tutorial grant.
+
+> **Update — 28 November 2026:** the approval gate was removed at the client's request. Registration is open, so the original "pending → awaiting approval" lifecycle described in this report is historical. `approval_status` still exists and staff can set an account to **Pending** or **Rejected**, which locks it out again; an account is never self-approved. See `tutorials/access.py` for the live rule and `docs/OPERATIONS_MANUAL_BN.md` §2 for the operator view.
 
 **Security mechanics:** CSRF on all state changes; logout POST-only (Django 5.x default); password validators; `next` redirects validated with `url_has_allowed_host_and_scheme`; cache-based login/register throttling (or `django-axes` if you accept the dependency); every authorization decision made server-side in a single shared predicate — never in templates, buttons, or query params.
 
@@ -160,10 +162,12 @@ AuditEvent(actor, action, target_type, target_id, timestamp, ip)
 
 **Access predicate** — `can_access(user, tutorial)`, enforced on **every** protected request (page view *and* playback token):
 
-> authenticated **and** `is_active` **and** `approval_status == approved` **and** `tutorial.is_published` **and** (`user.access_all_tutorials` **or** a `TutorialAccess` row exists)
+> authenticated **and** `is_active` **and** `approval_status == approved` **and** `tutorial.is_published`
+>
+> (default build — approval alone opens the whole published library; with `TUTORIALS_REQUIRE_GRANTS=1` the strict clause `user.access_all_tutorials` **or** a `TutorialAccess` row is added back)
 
-- Global approval does **not** grant everything unless an admin sets `access_all_tutorials` on that user (explicit admin action, default off).
-- Revocation = deleting the grant row; the very next request is denied because checks happen per-request.
+- New accounts are created **approved**, so approval costs staff nothing. It survives only as a lock: Pending/Rejected denies the very next request.
+- Per-tutorial grants and the `access_all_tutorials` flag are opt-in (grant mode); in that mode revocation = deleting the grant row and the next request is denied.
 - Slug/ID tampering is useless: the predicate is evaluated against the resolved object.
 - Listing pages *hide* what you can't open, but hiding is cosmetic — the backend re-checks always.
 - Progress/watched state is never treated as proof of authorization.
@@ -238,7 +242,7 @@ I will not claim "production-secure" merely because the site runs; a Phase 9 sec
 |---|---|---|
 | **2** | venv (Py 3.12) + Django 5.2 LTS, `config/` with split settings, env-driven DB, app scaffolds, `requirements.txt`, move mirrored pages → `legacy/` *(approval needed)*, git checkpoint | `manage.py check`, migrations apply, empty test suite green |
 | **3** | `base.html` + partials (nav/mega-menu, industry strip, mobile menus, footer, newsletter popup); Home, About, Products, Services, Contact converted with `{% static %}`/`{% url %}`; legacy catch-all for remaining 51; strip third-party forms/scripts/pixels | 200s for 56 URLs, templates render, static resolves, no external requests |
-| **4** | Custom user model + registration/login/logout + approval lifecycle + throttling + audit log | Full auth security suite (registration→pending, anonymous/pending/rejected denied, safe redirects, CSRF) |
+| **4** | Custom user model + registration/login/logout + approval lifecycle + throttling + audit log | Full auth security suite (registration→approved, anonymous/pending/rejected denied, safe redirects, CSRF) |
 | **5** | Tutorial models + catalog + per-tutorial grants + playback-authorization endpoint (provider-agnostic) | Permission matrix: published/unpublished × granted/revoked × approved/pending/rejected; slug-tamper attempts denied |
 | **6** | **STOP: video hosting presentation + your approval**, then provider integration | Signed URL issuance only after all checks; revocation blocks new tokens |
 | **7** | Staff dashboard: user mgmt, approvals, tutorial CRUD, grants, progress summaries | Ordinary users blocked from every dashboard action; no self-approval paths |

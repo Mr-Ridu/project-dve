@@ -232,8 +232,8 @@ Then, live:
 
 | Check | Expected |
 |---|---|
-| Register a user | row appears in `accounts_user`, status pending |
-| Staff approves them | `approved_at`/`approved_by` set, audit row written |
+| Register a user | row appears in `accounts_user`, status **approved** (registration is open) |
+| Staff reject/hold them | `approval_status` flips to `rejected`/`pending`, audit row written |
 | Grant a tutorial | `tutorials_tutorialaccess` row |
 | Watch a tutorial for a minute | `tutorials_tutorialprogress.seconds_watched` increases |
 | Search for a term with an accent | results render (collation check) |

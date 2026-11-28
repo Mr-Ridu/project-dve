@@ -162,8 +162,8 @@ Terminal-ও না থাকলে হোস্টিং সাপোর্ট�
 তারপর:
 
 1. `/accounts/register/` দিয়ে একটা টেস্ট অ্যাকাউন্ট খুলুন।
-2. `/dashboard/` → **Users** → অ্যাকাউন্টটা **Approve** করুন।
-3. ওই অ্যাকাউন্টে লগইন করে `/tutorials/` দেখুন।
+2. ওই অ্যাকাউন্টে লগইন করুন — এখন আর অ্যাডমিন **Approve** লাগে না, নতুন অ্যাকাউন্টই সাথে সাথে সব দেখতে পায়।
+3. `/tutorials/` খুলে একটা টিউটোরিয়ালে ঢুকে **Play tutorial** চাপুন।
 
 > **লগইন কাজ না করলে:** প্রোডাকশনে cookie Secure থাকে, তাই **https** ছাড়া লগইন হবে না। আগে ধাপ ৮ করুন।
 
@@ -204,7 +204,7 @@ DJANGO_HSTS_SECONDS=31536000
 | CSS/ছবি আসছে না | `.env`-এ `DJANGO_STATIC_ROOT` ঠিক আছে? `cpanel_setup.py` আবার চালান। |
 | লগইন করে আবার লগআউট হয়ে যাচ্ছে | HTTPS নেই। AutoSSL চালু করুন। |
 | `Table 'django_cache' doesn't exist` | `cpanel_setup.py` আবার চালান। |
-| ভিডিও চলে না | Bunny Stream-এর key সেট নেই, বা tutorial Published নয়। ডেভেলপারকে দেখান। |
+| ভিডিও চলে না | Tutorial Published আছে? YouTube লিংক/ID ঠিক? ডেভেলপারকে দেখান। |
 | কিছুই ঠিক হচ্ছে না | Setup Python App → **Logs**; ওখানে error-এর শেষ লাইনগুলো ডেভেলপারকে পাঠান। |
 
 ---
@@ -235,6 +235,6 @@ Backup Wizard না থাকলে: File Manager দিয়ে `public_html`
 - [ ] `cpanel_setup.py` Run → DONE
 - [ ] হোম, Products, Tutorials, Admin খোলা
 - [ ] AutoSSL → HTTPS
-- [ ] টেস্ট অ্যাকাউন্ট → Approve → Tutorial দেখা
+- [ ] টেস্ট অ্যাকাউন্ট → লগইন → Tutorial দেখা (Approve লাগে না)
 - [ ] Home Directory + `db.sqlite3` + `.env` ব্যাকআপ
 - [ ] `.env` থেকে `DJANGO_SUPERUSER_PASSWORD` লাইনটা মুছে ফেলা (পাসওয়ার্ড আলাদা জায়গায় লিখে রাখুন)

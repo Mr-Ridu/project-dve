@@ -1,7 +1,8 @@
 """Account views (Phase 4).
 
-Lifecycle: register -> account created pending -> user may log in and sees
-an explicit "awaiting approval" state -> staff approves/rejects (audited).
+Lifecycle: register -> account created approved -> user signs in and watches
+the library straight away. Staff can still hold an account (Pending) or close
+it (Rejected); those states are audited.
 Every authorization decision is server-side; redirects are validated.
 """
 import logging
@@ -66,7 +67,7 @@ def register(request):
             messages.success(
                 request, "Account created. Sign in to watch the tutorials."
             )
-            logger.info("registration pending approval: %s", user.username)
+            logger.info("new account registered: %s", user.username)
             return redirect("accounts:login")
     else:
         form = RegistrationForm()
