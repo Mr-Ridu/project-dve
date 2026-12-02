@@ -6,6 +6,7 @@ own templates; every other content page renders through templates/core/page.html
 from the text registry in core/site_pages.py — no mirror files are read at
 request time.
 """
+from django.conf import settings
 from django.http import Http404
 from django.shortcuts import render
 from django.views.decorators.csrf import requires_csrf_token
@@ -28,7 +29,11 @@ def home(request):
 
     Thumbnails are public, but playback stays behind the tutorial access rules
     (can_access is re-checked on the detail and playback endpoints).
+
+    ``youtube_videos`` holds the channel's latest uploads, read from its public
+    feed, so a new upload appears here without anyone editing the site.
     """
+    from core.youtube import latest_videos
     from tutorials.access import annotate_queryset
     from tutorials.models import Tutorial
 
@@ -41,7 +46,13 @@ def home(request):
     return render(
         request,
         "core/home.html",
-        {"sectors": PRODUCT_SECTORS, "tutorials": tutorials},
+        {
+            "sectors": PRODUCT_SECTORS,
+            "tutorials": tutorials,
+            "youtube_videos": latest_videos(
+                getattr(settings, "YOUTUBE_FEED_VIDEO_LIMIT", 3)
+            ),
+        },
     )
 
 

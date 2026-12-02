@@ -23,3 +23,6 @@ node_modules/
 
 # Passenger restart marker created by cpanel_setup.py
 tmp/
+
+# Large self-hosted media is uploaded to the host, not committed.
+static/videos/*.mp4

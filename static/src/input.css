@@ -347,8 +347,9 @@
   line-height: 1;
 }
 
+/* The panel stays in the DOM and fades in, so it can animate and keyboard
+   focus still reaches it; pointer-events keeps a hidden panel inert. */
 .nav-panel {
-  display: none;
   position: absolute;
   left: 0;
   top: 100%;
@@ -358,13 +359,21 @@
   padding: 0.5rem 0;
   box-shadow: 0 10px 25px rgba(25, 3, 33, 0.15);
   border-top: 3px solid #b4da4f;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
 }
 
 .nav-item:hover > .nav-panel,
 .nav-item:focus-within > .nav-panel,
 .nav-sub:hover > .nav-panel,
 .nav-sub:focus-within > .nav-panel {
-  display: block;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
 }
 
 /* Flyout submenus open to the right of their parent. */
@@ -420,4 +429,264 @@
 .nav-panel a:focus-visible {
   background: #f5f3f7;
   color: #8a4d9f;
+}
+
+/* --- Finishing layer: motion, depth, hover ------------------------------- */
+/* One easing pair, one shadow scale and one duration set for the whole site,
+   so the page moves like a single object instead of a pile of effects. */
+:root {
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --shadow-lift: 0 30px 70px rgba(25, 3, 33, 0.18);
+}
+
+/* Buttons answer the pointer: lift on hover, settle back on press. */
+.btn-ref,
+.btn-cta {
+  transition:
+    opacity 0.2s var(--ease-soft),
+    background-color 0.25s var(--ease-soft),
+    color 0.25s var(--ease-soft),
+    border-color 0.25s var(--ease-soft),
+    box-shadow 0.25s var(--ease-soft),
+    transform 0.2s var(--ease-soft);
+}
+
+.btn-ref:hover,
+.btn-cta:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(25, 3, 33, 0.18);
+}
+
+.btn-ref-white:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+}
+
+.btn-ref-ghost:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-ref-plum:hover {
+  box-shadow: 0 12px 30px rgba(138, 77, 159, 0.35);
+}
+
+.btn-ref-outline:hover {
+  box-shadow: 0 12px 30px rgba(25, 3, 33, 0.22);
+}
+
+.btn-ref:active,
+.btn-cta:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(25, 3, 33, 0.18);
+  transition-duration: 0.06s;
+}
+
+.btn-ref:focus-visible,
+.btn-cta:focus-visible,
+.nav-link:focus-visible,
+.nav-panel a:focus-visible,
+.footer-link:focus-visible {
+  outline: 2px solid #8a4d9f;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Cards float when hovered and their artwork creeps in behind the overlay. */
+.card-hover {
+  transition: transform 0.35s var(--ease-soft), box-shadow 0.35s var(--ease-soft);
+}
+
+.card-hover:hover,
+.card-hover:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+.media-zoom {
+  overflow: hidden;
+}
+
+.media-zoom img,
+.media-zoom video {
+  transition: transform 0.7s var(--ease-soft);
+}
+
+.group:hover .media-zoom img,
+.media-zoom:hover img {
+  transform: scale(1.05);
+}
+
+/* The YouTube play badge grows and turns YouTube red when aimed at. */
+[data-youtube-id] > span > span {
+  transition:
+    transform 0.25s var(--ease-soft),
+    background-color 0.25s var(--ease-soft);
+}
+
+[data-youtube-id]:hover > span > span,
+[data-youtube-id]:focus-visible > span > span {
+  transform: scale(1.08);
+  background-color: #cc0000;
+}
+
+/* Text links draw their underline instead of snapping it on. */
+.nav-link,
+.footer-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: color 0.2s var(--ease-soft), background-size 0.3s var(--ease-soft);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible,
+.footer-link:hover,
+.footer-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Hero copy arrives as one short sequence, once, on load. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise > * {
+  animation: rise-in 0.75s var(--ease-soft) both;
+}
+
+.hero-rise > *:nth-child(1) { animation-delay: 0.05s; }
+.hero-rise > *:nth-child(2) { animation-delay: 0.12s; }
+.hero-rise > *:nth-child(3) { animation-delay: 0.19s; }
+.hero-rise > *:nth-child(4) { animation-delay: 0.26s; }
+.hero-rise > *:nth-child(5) { animation-delay: 0.33s; }
+
+/* Sections rise in once as they enter the viewport. The opacity is only
+   applied when JavaScript is running, so a no-JS reader always sees content. */
+html[data-js="ready"] .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s var(--ease-soft),
+    transform 0.6s var(--ease-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html[data-js="ready"] .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Anyone who asked their system for less movement gets a still page. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .card-hover,
+  .btn-ref,
+  .btn-cta,
+  .media-zoom img,
+  .media-zoom video,
+  [data-youtube-id] > span > span,
+  .nav-link,
+  .footer-link,
+  .nav-panel {
+    transition: none !important;
+  }
+
+  .hero-rise > * {
+    animation: none !important;
+  }
+
+  html[data-js="ready"] .reveal,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .btn-ref:hover,
+  .btn-cta:hover,
+  .card-hover:hover,
+  .card-hover:focus-within {
+    transform: none;
+  }
+
+  .group:hover .media-zoom img,
+  .media-zoom:hover img {
+    transform: none;
+  }
+}
+
+/* --- Virtual tour dialog -------------------------------------------------- */
+/* Same pattern as the newsletter pop-up: `flex` lives in its own rule so the
+   shared `.hidden` utility can still close it. */
+.tour-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.tour-modal:not(.hidden) {
+  display: flex;
+}
+
+.tour-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 4, 28, 0.82);
+}
+
+/* The tour is a portrait (Shorts-shaped) clip, so the dialog sizes itself to the
+   video instead of a fixed 16:9 box — otherwise half the frame is cut off. */
+.tour-modal-card {
+  position: relative;
+  width: auto;
+  max-width: 92vw;
+  margin: auto;
+  background: #000;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  animation: rise-in 0.3s var(--ease-soft) both;
+}
+
+.tour-modal-card video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 85vh;
+  margin: 0 auto;
+  background: #000;
+}
+
+.tour-modal-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 9999px;
+  background: rgba(12, 4, 28, 0.7);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-soft);
+}
+
+.tour-modal-close:hover,
+.tour-modal-close:focus-visible {
+  background: #8a4d9f;
 }

@@ -99,6 +99,86 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // YouTube cards: the privacy-enhanced player loads only after a click, so the
+  // home page stays light and YouTube sets nothing until someone presses play.
+  document.querySelectorAll("[data-youtube-id]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.querySelector("iframe")) return;
+      const frame = document.createElement("iframe");
+      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
+        button.dataset.youtubeId
+      )}?autoplay=1&rel=0`;
+      frame.title = button.getAttribute("aria-label") || "YouTube video";
+      frame.className = "absolute inset-0 h-full w-full";
+      frame.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      frame.allowFullscreen = true;
+      frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      frame.loading = "lazy";
+      button.replaceChildren(frame);
+      button.classList.remove("cursor-pointer");
+      button.removeAttribute("aria-label");
+    });
+  });
+
+  // Sections rise in once, when they first reach the viewport. Cards already
+  // on screen at load are marked immediately so nothing flashes, and reduced
+  // motion skips the effect entirely.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sections = document.querySelectorAll("#site-main > section");
+  if (sections.length && !reduceMotion && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+    );
+
+    sections.forEach((section) => {
+      if (section.classList.contains("hero-home")) return;
+      if (section.getBoundingClientRect().top < window.innerHeight * 0.85) return;
+      section.classList.add("reveal");
+      observer.observe(section);
+    });
+  }
+
+  // Virtual tour: the self-hosted video opens in a dialog from the section image.
+  const tourModal = document.querySelector("[data-tour-modal]");
+  const tourPlayer = document.querySelector("[data-tour-player]");
+  const tourOpeners = document.querySelectorAll("[data-tour-open]");
+  if (tourModal && tourPlayer && tourOpeners.length) {
+    let lastFocus = null;
+
+    const closeTour = () => {
+      tourModal.classList.add("hidden");
+      document.documentElement.classList.remove("overflow-hidden");
+      tourPlayer.pause();
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+
+    tourOpeners.forEach((opener) => {
+      opener.addEventListener("click", () => {
+        lastFocus = opener;
+        tourModal.classList.remove("hidden");
+        document.documentElement.classList.add("overflow-hidden");
+        tourModal.querySelector("[data-tour-close]").focus();
+        tourPlayer.play().catch(() => {});
+      });
+    });
+
+    tourModal.querySelectorAll("[data-tour-close]").forEach((closer) => {
+      closer.addEventListener("click", closeTour);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !tourModal.classList.contains("hidden")) closeTour();
+    });
+  }
+
   // Back-to-top button: shown once the page has scrolled a screenful.
   const toTop = document.getElementById("back-to-top");
   if (toTop) {

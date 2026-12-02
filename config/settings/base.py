@@ -189,4 +189,16 @@ else:
         }
     }
 
+# --- YouTube channel ---------------------------------------------------------
+# The home page shows the channel's latest uploads from its public Atom feed:
+# no API key, no quota, no admin entry. Staff only upload the video to YouTube.
+# Set YOUTUBE_CHANNEL_ID="" to hide the section entirely.
+YOUTUBE_CHANNEL_ID = os.environ.get(
+    "YOUTUBE_CHANNEL_ID", "UCRpi3pC7Y-B8sl2sTxW9wXw"
+).strip()
+YOUTUBE_FEED_VIDEO_LIMIT = 3
+YOUTUBE_FEED_TIMEOUT = 6
+YOUTUBE_FEED_CACHE_SECONDS = 1800
+YOUTUBE_FEED_ERROR_CACHE_SECONDS = 300
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
