@@ -5,63 +5,230 @@
 {% block body_class %}page-about{% endblock %}
 
 {% block content %}
+
+{# 1. Hero #}
 <section class="bg-brand text-white">
   <div class="mx-auto max-w-[1400px] px-5 py-16">
-    <p class="text-sm font-bold uppercase tracking-[0.2em] text-accent">Home / About</p>
+    <p class="text-sm font-bold uppercase tracking-[0.2em] text-accent"><a href="{% url 'core:home' %}" class="hover:text-white">Home</a> <span class="mx-1 text-white/40">/</span> About</p>
     <h1 class="mt-3 text-4xl font-light md:text-5xl">About {{ company.name }}</h1>
-    <p class="mt-4 max-w-2xl text-white/85">Equipment and systems for five industrial sectors, backed by service and technical expertise.</p>
+    <p class="mt-4 max-w-2xl leading-relaxed text-white/85">Equipment and systems for five industrial sectors, backed by service and technical expertise.</p>
   </div>
 </section>
 
-<section class="mx-auto max-w-[1400px] px-5 py-16">
-  <div class="grid gap-12 lg:grid-cols-3">
-    <div class="lg:col-span-2 space-y-6 text-neutral-700 leading-relaxed">
-      <p class="text-xl font-light text-brand">We help industry specify, install and run the equipment its processes depend on.</p>
-      <p>{{ company.name }} supplies process equipment, plant machinery, power systems, metal processing equipment and automation for manufacturers across Bangladesh. Every system is specified against the process it has to serve, not simply sold from a catalogue.</p>
-      <p>Our portfolio covers five sectors: Industrial Plant &amp; Machinery, Energy &amp; Power, Robotic &amp; Automation, Steel &amp; Metal, and Pharma &amp; Biotech. Within each, we work with the process owner and the engineering team to agree capacity, utilities, layout and the support package before anything is ordered.</p>
+{# 2. What we do — copy left, plant photograph right #}
+<section class="bg-white">
+  <div class="mx-auto grid max-w-[1400px] items-center gap-10 px-5 py-16 md:grid-cols-2 md:gap-16 md:py-20">
+    <div>
+      <p class="eyebrow">What we do</p>
+      <h2 class="mt-3 max-w-xl text-[28px] font-light leading-[1.25] text-brand md:text-[36px]">
+        We help industry specify, install and run the equipment its processes depend on
+      </h2>
+      <p class="mt-6 text-base leading-relaxed text-[#363940]">
+        {{ company.name }} supplies process equipment, plant machinery, power systems, metal processing
+        equipment and automation for manufacturers across Bangladesh &mdash; specified against the
+        process it has to serve, not sold from a catalogue.
+      </p>
+    </div>
+    <img src="{% static 'images/products/intro.jpg' %}" alt="CNC machining centre on a factory floor" width="1600" height="1067" class="h-[300px] w-full object-cover md:h-[440px]" loading="lazy">
+  </div>
+</section>
 
-      <h2 class="pt-4 text-2xl font-light text-brand">What we supply</h2>
-      <ul class="grid gap-3 sm:grid-cols-2">
-        <li class="border-t-2 border-accent pt-3"><span class="font-semibold text-brand">Industrial Plant &amp; Machinery</span><br>Processing, handling and line equipment built around your throughput.</li>
-        <li class="border-t-2 border-accent pt-3"><span class="font-semibold text-brand">Energy &amp; Power</span><br>Generation, distribution and balance-of-plant equipment.</li>
-        <li class="border-t-2 border-accent pt-3"><span class="font-semibold text-brand">Robotic &amp; Automation</span><br>Robotic cells and controls integrated with the existing plant.</li>
-        <li class="border-t-2 border-accent pt-3"><span class="font-semibold text-brand">Steel &amp; Metal</span><br>Heavy-duty equipment for melting, rolling and finishing lines.</li>
-        <li class="border-t-2 border-accent pt-3"><span class="font-semibold text-brand">Pharma &amp; Biotech</span><br>Process equipment and cleanroom systems for regulated production.</li>
-      </ul>
+{# 3. Our mission — one statement, held on the accent band #}
+<section class="bg-[#f3f2f4]">
+  <div class="mx-auto max-w-[1400px] px-5 py-16 text-center md:py-20">
+    <p class="eyebrow">Our mission</p>
+    <p class="mx-auto mt-5 max-w-3xl text-[26px] font-light leading-[1.3] tracking-[-0.4px] text-brand md:text-[36px]">
+      Put the right equipment behind every process — specified honestly, installed properly and
+      supported for as long as it runs.
+    </p>
+  </div>
+</section>
 
-      <h2 class="pt-4 text-2xl font-light text-brand">How we work</h2>
-      <p>We start with the process, the site and the uptime you need. From there we specify the equipment, plan the installation around your schedule, commission it with your team and stay available for maintenance, spares and technical advice.</p>
-      <p>A single point of contact follows the project from first enquiry through to after-sales support, so the people who specified the system are the people you call when you need help.</p>
-
-      <h2 class="pt-4 text-2xl font-light text-brand">One point of contact, defined standards</h2>
-      <p>A single point of contact directs the work from first enquiry to project completion, so you deal with one team instead of coordinating several suppliers. Defined working standards set a uniform method for specification, installation and service, which keeps quality consistent from one project to the next.</p>
-      <p>Where a project needs equipment or expertise outside our own scope, we coordinate it through our partner network and stay accountable for the result — local expertise, applied to your site, backed by partners who work to the same standards.</p>
-
-      <img src="{% static 'images/products/plant2.jpg' %}" alt="Production line machinery inside an industrial plant" class="mt-4 h-[280px] w-full object-cover md:h-[360px]" loading="lazy">
+{# 4. Our approach — four commitments #}
+<section class="bg-white">
+  <div class="mx-auto max-w-[1400px] px-5 py-16 md:py-20">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Our approach</p>
+      <h2 class="mt-3 text-[28px] font-light leading-tight text-brand md:text-[36px]">How we work with you</h2>
+      <p class="mt-4 text-base leading-relaxed text-[#363940]">
+        Four things hold true on every project.
+      </p>
     </div>
 
-    <aside class="space-y-6">
-      <div class="border-t-4 border-accent bg-neutral-100 p-6">
-        <h2 class="text-sm font-bold uppercase tracking-[0.2em] text-plum">Our offices</h2>
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <article class="card-hover rounded-[6px] border border-neutral-200 bg-white p-7">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full border border-plum/40 text-plum">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6"/></svg>
+        </span>
+        <h3 class="mt-5 text-[19px] font-normal leading-snug text-brand">Process first</h3>
+        <p class="mt-3 text-[13px] leading-relaxed text-[#3b3b3b]">
+          We start with the process and the uptime you need, then specify the equipment around it.
+        </p>
+      </article>
+
+      <article class="card-hover rounded-[6px] border border-neutral-200 bg-white p-7">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full border border-plum/40 text-plum">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        </span>
+        <h3 class="mt-5 text-[19px] font-normal leading-snug text-brand">One point of contact</h3>
+        <p class="mt-3 text-[13px] leading-relaxed text-[#3b3b3b]">
+          One contact follows the project from first enquiry to after-sales support.
+        </p>
+      </article>
+
+      <article class="card-hover rounded-[6px] border border-neutral-200 bg-white p-7">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full border border-plum/40 text-plum">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </span>
+        <h3 class="mt-5 text-[19px] font-normal leading-snug text-brand">Defined standards</h3>
+        <p class="mt-3 text-[13px] leading-relaxed text-[#3b3b3b]">
+          The same method for specification, installation and service on every project.
+        </p>
+      </article>
+
+      <article class="card-hover rounded-[6px] border border-neutral-200 bg-white p-7">
+        <span class="flex h-11 w-11 items-center justify-center rounded-full border border-plum/40 text-plum">
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 11 2 2 4-4"/></svg>
+        </span>
+        <h3 class="mt-5 text-[19px] font-normal leading-snug text-brand">Accountable partners</h3>
+        <p class="mt-3 text-[13px] leading-relaxed text-[#3b3b3b]">
+          Work outside our own scope is coordinated through our partners — and we stay accountable.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{# 5. What we supply — the five sectors, each opening its own page #}
+<section class="bg-[#f3f2f4]">
+  <div class="mx-auto max-w-[1400px] px-5 py-16 md:py-20">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <p class="eyebrow">What we supply</p>
+        <h2 class="mt-3 text-[28px] font-light leading-tight text-brand md:text-[36px]">Five sectors, one partner</h2>
+        <p class="mt-4 text-base leading-relaxed text-[#363940]">
+          From a single machine to a complete line, specified against your throughput.
+        </p>
+      </div>
+      <a href="{% url 'core:products' %}" class="btn-ref btn-ref-outline shrink-0 self-start md:self-auto">See the portfolio</a>
+    </div>
+
+    <div class="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {% for sector in sectors %}
+      <a href="{% url 'core:product-detail' sector.slug %}" class="card-hover group flex flex-col overflow-hidden rounded-[6px] bg-white shadow-[0_10px_40px_rgba(25,3,33,0.10)]">
+        <span class="media-zoom block overflow-hidden">
+          <img src="{% static sector.image %}" alt="{{ sector.alt }}" class="h-[170px] w-full object-cover" loading="lazy">
+        </span>
+        <span class="flex flex-1 flex-col p-6">
+          <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-plum">{{ sector.tagline }}</span>
+          <span class="mt-2 text-[18px] font-normal leading-snug text-brand">{{ sector.name }}</span>
+          <span class="mt-2 flex-1 text-[13px] leading-relaxed text-[#3b3b3b]">{{ sector.short }}</span>
+          <span class="mt-4 text-[10px] font-bold uppercase tracking-[0.1em] text-[#1b1b1b] transition group-hover:text-plum">Learn more &rarr;</span>
+        </span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 6. How we work — three steps #}
+<section class="bg-white">
+  <div class="mx-auto max-w-[1400px] px-5 py-16 md:py-20">
+    <div class="max-w-2xl">
+      <p class="eyebrow">How we work</p>
+      <h2 class="mt-3 text-[28px] font-light leading-tight text-brand md:text-[36px]">From first enquiry to running equipment</h2>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <article class="border-t-2 border-accent pt-5">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-plum">Step 01</p>
+        <h3 class="mt-3 text-[21px] font-normal text-brand">Specify</h3>
+        <p class="mt-3 text-[14px] leading-relaxed text-[#363940]">
+          We visit the site, agree capacity, utilities and layout, then put a specification in front of you.
+        </p>
+      </article>
+      <article class="border-t-2 border-accent pt-5">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-plum">Step 02</p>
+        <h3 class="mt-3 text-[21px] font-normal text-brand">Install and commission</h3>
+        <p class="mt-3 text-[14px] leading-relaxed text-[#363940]">
+          Installation is planned around your schedule and commissioned with your team.
+        </p>
+      </article>
+      <article class="border-t-2 border-accent pt-5">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-plum">Step 03</p>
+        <h3 class="mt-3 text-[21px] font-normal text-brand">Support</h3>
+        <p class="mt-3 text-[14px] leading-relaxed text-[#363940]">
+          Maintenance, genuine spares and technical advice stay available afterwards.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{# 7. Our promise — photographic band #}
+<section class="relative isolate overflow-hidden bg-brand text-white">
+  <img src="{% static 'images/products/plant.jpg' %}" alt="" width="1600" height="1067" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-30" loading="lazy">
+  <div class="mx-auto max-w-[1400px] px-5 py-16 text-center md:py-20">
+    <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-accent">Our promise</p>
+    <p class="mx-auto mt-4 max-w-3xl text-[26px] font-light leading-[1.3] md:text-[34px]">
+      One team from first enquiry to project completion — local expertise, applied to your site.
+    </p>
+  </div>
+</section>
+
+{# 8. Offices and contact #}
+<section class="bg-white">
+  <div class="mx-auto grid max-w-[1400px] gap-10 px-5 py-16 md:grid-cols-[1fr_0.9fr] md:gap-16 md:py-20">
+    <div>
+      <p class="eyebrow">Our offices</p>
+      <h2 class="mt-3 text-[28px] font-light leading-tight text-brand md:text-[34px]">Where you find us</h2>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2">
         {% for office in company.offices %}
-        <p class="mt-4 font-bold text-brand">{{ office.label }}</p>
-        <p class="text-neutral-700">{{ office.address }}</p>
+        <div class="border-t-2 border-accent pt-4">
+          <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-plum">{{ office.label }}</p>
+          <p class="mt-2 text-[14px] leading-relaxed text-[#363940]">{{ office.address }}</p>
+        </div>
         {% endfor %}
       </div>
-      <div class="bg-brand p-6 text-white">
-        <h2 class="text-sm font-bold uppercase tracking-[0.2em] text-accent">Contact</h2>
+      <img src="{% static 'images/products/plant2.jpg' %}" alt="Production line machinery inside an industrial plant" class="mt-8 h-[240px] w-full object-cover md:h-[300px]" loading="lazy">
+    </div>
+
+    <aside class="space-y-5">
+      <div class="rounded-[6px] bg-brand p-7 text-white">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-accent">Talk to us</p>
         <ul class="mt-4 space-y-2 text-white/85">
           {% for phone in company.phones %}<li>Tel: {{ phone }}</li>{% endfor %}
           <li><a href="mailto:{{ company.email }}" class="hover:text-accent">{{ company.email }}</a></li>
         </ul>
         <a href="{% url 'core:contact' %}" class="btn-ref btn-ref-white mt-6">Send a message</a>
       </div>
-      <div class="border border-neutral-200 p-6">
-        <h2 class="text-sm font-bold uppercase tracking-[0.2em] text-plum">Tutorials</h2>
-        <p class="mt-3 text-sm text-neutral-700">Installation, operation and maintenance walkthroughs for the systems we supply.</p>
-        <a href="{% url 'tutorials:list' %}" class="btn-ref btn-ref-outline mt-4">Open the library</a>
+
+      <div class="rounded-[6px] border border-neutral-200 p-7">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-plum">Tutorials</p>
+        <p class="mt-3 text-[14px] leading-relaxed text-[#363940]">Walkthroughs of the systems we supply.</p>
+        <a href="{% url 'tutorials:list' %}" class="btn-ref btn-ref-outline mt-5">Open the library</a>
+      </div>
+
+      <div class="rounded-[6px] border border-neutral-200 p-7">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-plum">Events</p>
+        <p class="mt-3 text-[14px] leading-relaxed text-[#363940]">Training days and technical briefings.</p>
+        <a href="{% url 'core:events' %}" class="btn-ref btn-ref-outline mt-5">See the programme</a>
       </div>
     </aside>
   </div>
 </section>
+
+{# 9. Closing call to action #}
+<section class="bg-[#f5f5f5]">
+  <div class="mx-auto flex max-w-[1400px] flex-col gap-5 px-5 py-6 md:flex-row md:items-center md:justify-between md:gap-12 md:py-7">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7a7a7a]">Next step</p>
+      <h2 class="mt-3 max-w-3xl text-[24px] font-light leading-[1.25] text-[#2b2b2b] md:text-[30px]">
+        Tell us what you need to produce, and we will recommend the right system
+      </h2>
+    </div>
+    <a href="{% url 'core:contact' %}" class="btn-ref btn-ref-plum shrink-0 self-start md:self-auto">Contact us</a>
+  </div>
+</section>
+
 {% endblock %}

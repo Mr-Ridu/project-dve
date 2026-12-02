@@ -12,6 +12,32 @@ urlpatterns = [
     path("products/<slug:slug>/", views.product_detail, name="product-detail"),
     path("services/", views.services, name="services"),
     path("contact/", views.contact, name="contact"),
+    path("events-and-seminars/", views.events, name="events"),
+    path("our-technology/", views.our_technology, name="our-technology"),
+    path(
+        "daily-update/",
+        views.resource_page,
+        {"slug": "daily-update"},
+        name="daily-update",
+    ),
+    path(
+        "e-tender-school/",
+        views.resource_page,
+        {"slug": "e-tender-school"},
+        name="e-tender-school",
+    ),
+    path(
+        "e-tender-management/",
+        views.resource_page,
+        {"slug": "e-tender-management"},
+        name="e-tender-management",
+    ),
+    path(
+        "learn-and-education/",
+        views.resource_page,
+        {"slug": "learn-and-education"},
+        name="presentations",
+    ),
     # Original-URL aliases (old slugs keep working)
     path("product-information/", views.products, name="products-legacy"),
     path("service-support/", views.services, name="services-legacy"),

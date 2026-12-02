@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Events | {{ company.name }}{% endblock %}
+{% block body_class %}page-events{% endblock %}
+
+{% block content %}
+
+{# 1. Hero #}
+<section class="bg-brand text-white">
+  <div class="mx-auto max-w-[1400px] px-5 py-16">
+    <p class="text-sm font-bold uppercase tracking-[0.2em] text-accent"><a href="{% url 'core:home' %}" class="hover:text-white">Home</a> <span class="mx-1 text-white/40">/</span> Events</p>
+    <h1 class="mt-3 text-4xl font-light md:text-5xl">Upcoming events</h1>
+    <p class="mt-4 max-w-2xl leading-relaxed text-white/85">
+      Our engineers run technical briefings, demonstrations and training sessions for customers,
+      project teams and suppliers across Bangladesh. Sessions are arranged on request, so the
+      dates below follow your shutdown, your tender or your commissioning — not the other way round.
+    </p>
+  </div>
+</section>
+
+{# 2. Programme chips #}
+<section class="border-b border-neutral-200 bg-white">
+  <div class="mx-auto flex max-w-[1400px] flex-wrap items-center gap-3 px-5 py-5">
+    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#7a7a7a]">Programmes</span>
+    {% for group in groups %}
+    <a href="#{{ group.id }}" class="rounded-full border border-neutral-300 px-4 py-1.5 text-[12px] font-semibold text-brand transition hover:border-plum hover:text-plum">{{ group.title }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+{# 3. Featured programme — one card, dates on request #}
+<section class="bg-white">
+  <div class="mx-auto max-w-[1400px] px-5 pt-14 md:pt-16">
+    <article class="grid overflow-hidden rounded-[6px] border border-neutral-200 bg-white shadow-[0_22px_60px_rgba(25,3,33,0.12)] md:grid-cols-[0.9fr_1.4fr]">
+      <div class="flex flex-col justify-center gap-2 border-b border-neutral-200 bg-[#f3f2f4] px-7 py-8 text-brand md:border-b-0 md:border-r">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-plum">{{ featured.kind }}</p>
+        <p class="mt-1 text-[26px] font-light leading-tight tracking-[-0.5px]">{{ featured.when }}</p>
+        <p class="mt-1 inline-flex items-center gap-2 text-[13px] text-[#5c5c5c]">
+          <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0 text-plum" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          {{ featured.where }}
+        </p>
+      </div>
+
+      <div class="px-7 py-8 md:px-10 md:py-10">
+        <h2 class="text-[26px] font-light leading-[1.15] tracking-[-0.6px] text-brand md:text-[34px]">{{ featured.title }}</h2>
+        <p class="mt-4 max-w-2xl text-[14px] leading-relaxed text-[#363940]">{{ featured.summary }}</p>
+        <ul class="mt-5 space-y-2">
+          {% for point in featured.points %}
+          <li class="flex items-start gap-2.5 text-[13px] text-[#363940]">
+            <svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-plum" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+            {{ point }}
+          </li>
+          {% endfor %}
+        </ul>
+        <a href="{% url featured.cta_url %}" class="btn-ref btn-ref-plum mt-7">{{ featured.cta_label }}</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+{# 4. Programme groups — one card per session #}
+{% for group in groups %}
+<section id="{{ group.id }}" class="scroll-mt-32 bg-white">
+  <div class="mx-auto max-w-[1400px] px-5 pb-4 pt-14 md:pt-16">
+    <div class="flex flex-col gap-2 border-t border-neutral-200 pt-8 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="eyebrow">Programme</p>
+        <h2 class="mt-3 text-[28px] font-light leading-tight text-brand md:text-[34px]">{{ group.title }}</h2>
+      </div>
+      <p class="max-w-md text-[13px] leading-relaxed text-[#5c5c5c]">{{ group.blurb }}</p>
+    </div>
+
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
+      {% for event in group.events %}
+      <article class="card-hover flex flex-col rounded-[6px] border border-neutral-200 bg-white p-6 md:p-7">
+        <p class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.16em] text-plum">
+          <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+          {{ event.meta }}
+        </p>
+        <h3 class="mt-3 text-[20px] font-normal leading-snug text-brand">{{ event.title }}</h3>
+        <p class="mt-3 flex-1 text-[13px] leading-relaxed text-[#3b3b3b]">{{ event.summary }}</p>
+        <a href="{% if event.cta_arg %}{% url event.cta_url event.cta_arg %}{% else %}{% url event.cta_url %}{% endif %}" class="mt-5 inline-block border-b-2 border-[#1b1b1b] pb-0.5 self-start text-[10px] font-bold uppercase tracking-[0.1em] text-[#1b1b1b] transition hover:border-plum hover:text-plum">{{ event.cta_label }}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+{# 5. Recent news — the three resources that carry the latest information #}
+<section class="mt-14 bg-[#f3f2f4] md:mt-16">
+  <div class="mx-auto max-w-[1400px] px-5 py-14 md:py-16">
+    <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="eyebrow">Recent news</p>
+        <h2 class="mt-3 text-[28px] font-light leading-tight text-brand md:text-[34px]">What has changed since the last session</h2>
+      </div>
+      <a href="{% url 'core:contact' %}" class="btn-ref btn-ref-outline shrink-0 self-start md:self-auto">Ask about a date</a>
+    </div>
+
+    <div class="mt-9 grid gap-5 md:grid-cols-3">
+      {% for item in recent %}
+      <article class="card-hover flex flex-col overflow-hidden rounded-[6px] bg-white shadow-[0_10px_40px_rgba(25,3,33,0.10)]">
+        <div class="media-zoom overflow-hidden">
+          <img src="{% static item.image %}" alt="{{ item.alt }}" class="h-[180px] w-full object-cover" loading="lazy">
+        </div>
+        <div class="flex flex-1 flex-col p-6">
+          <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-plum">{{ item.label }}</p>
+          <h3 class="mt-2.5 text-[18px] font-normal leading-snug text-brand">{{ item.title }}</h3>
+          <p class="mt-2.5 flex-1 text-[13px] leading-relaxed text-[#3b3b3b]">{{ item.summary }}</p>
+          <a href="{% if item.cta_arg %}{% url item.cta_url item.cta_arg %}{% else %}{% url item.cta_url %}{% endif %}" class="mt-4 inline-block border-b-2 border-[#1b1b1b] pb-0.5 self-start text-[10px] font-bold uppercase tracking-[0.1em] text-[#1b1b1b] transition hover:border-plum hover:text-plum">{{ item.cta_label }}</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 6. Closing call to action #}
+<section class="bg-white">
+  <div class="mx-auto flex max-w-[1400px] flex-col gap-5 px-5 py-8 md:flex-row md:items-center md:justify-between md:gap-12 md:py-9">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7a7a7a]">Host a session</p>
+      <h2 class="mt-3 max-w-3xl text-[24px] font-light leading-[1.25] text-[#2b2b2b] md:text-[30px]">
+        Bring a briefing, a demonstration or a training day to your plant
+      </h2>
+    </div>
+    <a href="{% url 'core:contact' %}" class="btn-ref btn-ref-plum shrink-0 self-start md:self-auto">Contact us</a>
+  </div>
+</section>
+
+{% endblock %}

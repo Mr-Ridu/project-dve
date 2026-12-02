@@ -44,10 +44,10 @@
               <a href="{% url 'tutorials:list' %}" class="nav-link" aria-haspopup="true">Resources <span class="nav-plus" aria-hidden="true">+</span></a>
               <ul class="nav-panel">
                 <li><a href="{% url 'tutorials:list' %}">Tutorial library</a></li>
-                <li><a href="{% url 'core:page-detail' 'daily-update' %}">Daily Update</a></li>
-                <li><a href="{% url 'core:page-detail' 'e-tender-school' %}">E-Tender School</a></li>
-                <li><a href="{% url 'core:page-detail' 'e-tender-management' %}">E-Tender Management</a></li>
-                <li><a href="{% url 'core:page-detail' 'learn-and-education' %}">Presentations</a></li>
+                <li><a href="{% url 'core:daily-update' %}">Daily Update</a></li>
+                <li><a href="{% url 'core:e-tender-school' %}">E-Tender School</a></li>
+                <li><a href="{% url 'core:e-tender-management' %}">E-Tender Management</a></li>
+                <li><a href="{% url 'core:presentations' %}">Presentations</a></li>
                 <li class="nav-sep" role="separator"></li>
                 {% if user.is_authenticated %}
                   <li><span class="nav-user">{{ user.get_username }}</span></li>
@@ -65,8 +65,8 @@
               </ul>
             </li>
 
-            <li class="nav-item"><a href="{% url 'core:page-detail' 'our-technology' %}" class="nav-link">Our Technology</a></li>
-            <li class="nav-item"><a href="{% url 'core:page-detail' 'events-and-seminars' %}" class="nav-link">Events</a></li>
+            <li class="nav-item"><a href="{% url 'core:our-technology' %}" class="nav-link">Our Technology</a></li>
+            <li class="nav-item"><a href="{% url 'core:events' %}" class="nav-link">Events</a></li>
             <li class="nav-item"><a href="{% url 'core:page-detail' 'for-customer' %}" class="nav-link">For Customer</a></li>
             <li class="nav-item"><a href="{% url 'core:contact' %}" class="nav-link">Contact</a></li>
           </ul>
@@ -127,10 +127,10 @@
         <p class="py-2 uppercase tracking-wide">Resources <span class="nav-plus" aria-hidden="true">+</span></p>
         <ul class="mb-2 ml-4 space-y-1 border-l border-neutral-200 pl-4 font-normal">
           <li><a href="{% url 'tutorials:list' %}" class="block py-1 hover:text-accent">Tutorial library</a></li>
-          <li><a href="{% url 'core:page-detail' 'daily-update' %}" class="block py-1 hover:text-accent">Daily Update</a></li>
-          <li><a href="{% url 'core:page-detail' 'e-tender-school' %}" class="block py-1 hover:text-accent">E-Tender School</a></li>
-          <li><a href="{% url 'core:page-detail' 'e-tender-management' %}" class="block py-1 hover:text-accent">E-Tender Management</a></li>
-          <li><a href="{% url 'core:page-detail' 'learn-and-education' %}" class="block py-1 hover:text-accent">Presentations</a></li>
+          <li><a href="{% url 'core:daily-update' %}" class="block py-1 hover:text-accent">Daily Update</a></li>
+          <li><a href="{% url 'core:e-tender-school' %}" class="block py-1 hover:text-accent">E-Tender School</a></li>
+          <li><a href="{% url 'core:e-tender-management' %}" class="block py-1 hover:text-accent">E-Tender Management</a></li>
+          <li><a href="{% url 'core:presentations' %}" class="block py-1 hover:text-accent">Presentations</a></li>
           {% if user.is_authenticated %}
             <li><span class="block py-1 text-neutral-600">{{ user.get_username }}</span></li>
             {% if user.is_staff %}<li><a href="{% url 'dashboard:overview' %}" class="block py-1 hover:text-accent">Staff dashboard</a></li>{% endif %}
@@ -146,8 +146,8 @@
           {% endif %}
         </ul>
       </li>
-      <li><a href="{% url 'core:page-detail' 'our-technology' %}" class="block py-2 uppercase tracking-wide hover:text-accent">Our Technology</a></li>
-      <li><a href="{% url 'core:page-detail' 'events-and-seminars' %}" class="block py-2 uppercase tracking-wide hover:text-accent">Events</a></li>
+      <li><a href="{% url 'core:our-technology' %}" class="block py-2 uppercase tracking-wide hover:text-accent">Our Technology</a></li>
+      <li><a href="{% url 'core:events' %}" class="block py-2 uppercase tracking-wide hover:text-accent">Events</a></li>
       <li><a href="{% url 'core:page-detail' 'for-customer' %}" class="block py-2 uppercase tracking-wide hover:text-accent">For Customer</a></li>
       <li><a href="{% url 'core:contact' %}" class="block py-2 uppercase tracking-wide hover:text-accent">Contact</a></li>
     </ul>

@@ -57,7 +57,22 @@ def home(request):
 
 
 def about(request):
-    return render(request, "core/about.html")
+    return render(request, "core/about.html", {"sectors": PRODUCT_SECTORS})
+
+
+def events(request):
+    """The event programme: one featured session plus the grouped sessions.
+
+    ``core.events`` holds the copy; this view only hands it to the template, so
+    changing what the page lists never touches the view or the template.
+    """
+    from core.events import FEATURED, GROUPS, RECENT
+
+    return render(request, "core/events.html", {
+        "featured": FEATURED,
+        "groups": GROUPS,
+        "recent": RECENT,
+    })
 
 
 # Product portfolio — five sectors, each with its own detail page.
@@ -261,6 +276,27 @@ def services(request):
 
 def contact(request):
     return render(request, "core/contact.html")
+
+
+def our_technology(request):
+    """How the equipment works, explained sector by sector."""
+    return render(request, "core/our_technology.html", {"sectors": PRODUCT_SECTORS})
+
+
+# Resource pages that get their own layout instead of the bare registry page.
+RESOURCE_PAGES = ("daily-update", "e-tender-school", "e-tender-management", "learn-and-education")
+
+
+def resource_page(request, slug):
+    """A resources page: hero, short copy, bullet points and related links.
+
+    The copy still comes from core.site_pages, so the pages stay short and are
+    edited in one place; only the layout is bespoke.
+    """
+    page = PAGES.get(slug)
+    if page is None:
+        raise Http404("Not found")
+    return render(request, "core/resource.html", {"page": page})
 
 
 # --- Local form stub --------------------------------------------------------

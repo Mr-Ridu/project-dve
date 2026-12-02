@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Our Technology | {{ company.name }}{% endblock %}
+{% block body_class %}page-technology{% endblock %}
+
+{% block content %}
+
+{# 1. Hero #}
+<section class="bg-brand text-white">
+  <div class="mx-auto max-w-[1400px] px-5 py-16">
+    <p class="text-sm font-bold uppercase tracking-[0.2em] text-accent"><a href="{% url 'core:home' %}" class="hover:text-white">Home</a> <span class="mx-1 text-white/40">/</span> Our Technology</p>
+    <h1 class="mt-3 text-4xl font-light md:text-5xl">Our Technology</h1>
+    <p class="mt-4 max-w-2xl leading-relaxed text-white/85">
+      How the machines, lines and control systems we supply actually work — what each one needs from
+      your site, and what keeps it running.
+    </p>
+  </div>
+</section>
+
+{# 2. What we mean by technology #}
+<section class="bg-white">
+  <div class="mx-auto grid max-w-[1400px] items-center gap-10 px-5 py-16 md:grid-cols-2 md:gap-16 md:py-20">
+    <div>
+      <p class="eyebrow">What we mean</p>
+      <h2 class="mt-3 max-w-xl text-[28px] font-light leading-[1.25] text-brand md:text-[36px]">
+        We explain the technology, not just the specification sheet
+      </h2>
+      <p class="mt-6 text-base leading-relaxed text-[#363940]">
+        A capacity figure on a datasheet says very little about how a machine will behave on your
+        floor. So we explain the whole picture: how the process step works, what the equipment asks
+        from your utilities and layout, how it is controlled, and which routine checks keep it running.
+      </p>
+      <p class="mt-4 text-base leading-relaxed text-[#363940]">
+        That explanation comes from engineers who install and commission these systems — the same
+        people you reach when a question comes up two years later.
+      </p>
+      <a href="{% url 'core:contact' %}" class="btn-ref btn-ref-plum mt-8">Plan a briefing</a>
+    </div>
+    <img src="{% static 'images/products/robot.jpg' %}" alt="Robotic arm working on an automated production line" width="1600" height="1067" class="h-[300px] w-full object-cover md:h-[440px]" loading="lazy">
+  </div>
+</section>
+
+{# 3. Three pillars #}
+<section class="bg-[#f3f2f4]">
+  <div class="mx-auto max-w-[1400px] px-5 py-16 md:py-20">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Our approach</p>
+      <h2 class="mt-3 text-[28px] font-light leading-tight text-brand md:text-[36px]">Three things behind every answer</h2>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      <article class="card-hover rounded-[6px] bg-white p-7 shadow-[0_10px_40px_rgba(25,3,33,0.10)]">
+        <svg viewBox="0 0 24 24" class="h-8 w-8 text-plum" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+        </svg>
+        <h3 class="mt-5 text-[20px] font-normal leading-snug text-brand">Community of specialists</h3>
+        <p class="mt-3 text-[13px] leading-relaxed text-[#3b3b3b]">
+          Process, mechanical and automation engineers who work around the equipment together, so a
+          technical question is answered by the person who knows that process — not routed through a
+          call centre.
+        </p>
+      </article>
+
+      <article class="card-hover rounded-[6px] bg-white p-7 shadow-[0_10px_40px_rgba(25,3,33,0.10)]">
+        <svg viewBox="0 0 24 24" class="h-8 w-8 text-plum" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
+          <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
+          <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>
+        </svg>
+        <h3 class="mt-5 text-[20px] font-normal leading-snug text-brand">Knowledge from the floor</h3>
+        <p class="mt-3 text-[13px] leading-relaxed text-[#3b3b3b]">
+          What we teach comes from installation and commissioning: what a machine needs from your
+          utilities, how it behaves under load, and which checks catch a fault before the line stops.
+        </p>
+      </article>
+
+      <article class="card-hover rounded-[6px] bg-white p-7 shadow-[0_10px_40px_rgba(25,3,33,0.10)]">
+        <svg viewBox="0 0 24 24" class="h-8 w-8 text-plum" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+          <path d="M9 18h6"/>
+          <path d="M10 22h4"/>
+        </svg>
+        <h3 class="mt-5 text-[20px] font-normal leading-snug text-brand">Innovation applied</h3>
+        <p class="mt-3 text-[13px] leading-relaxed text-[#3b3b3b]">
+          New technology is offered where it lifts an operation you already run — better controls,
+          safer changeovers, tighter integration — not as a reason to replace a working line.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{# 4. Where it applies — the five sectors #}
+<section class="bg-white">
+  <div class="mx-auto max-w-[1400px] px-5 py-16 md:py-20">
+    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-2xl">
+        <p class="eyebrow">Where it applies</p>
+        <h2 class="mt-3 text-[28px] font-light leading-tight text-brand md:text-[36px]">One knowledge base across five sectors</h2>
+        <p class="mt-4 text-base leading-relaxed text-[#363940]">
+          The same engineering knowledge covers every sector we serve, so the briefing you get comes
+          from someone who has commissioned equipment like yours.
+        </p>
+      </div>
+      <a href="{% url 'core:products' %}" class="btn-ref btn-ref-outline shrink-0 self-start md:self-auto">See the portfolio</a>
+    </div>
+
+    <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      {% for sector in sectors %}
+      <a href="{% url 'core:product-detail' sector.slug %}" class="card-hover group flex flex-col rounded-[6px] border border-neutral-200 p-5 transition hover:border-plum">
+        <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-plum">Sector 0{{ forloop.counter }}</span>
+        <span class="mt-2 text-[16px] font-normal leading-snug text-brand">{{ sector.name }}</span>
+        <span class="mt-2 flex-1 text-[12px] leading-relaxed text-[#3b3b3b]">{{ sector.short }}</span>
+        <span class="mt-4 text-[10px] font-bold uppercase tracking-[0.1em] text-[#1b1b1b] transition group-hover:text-plum">Explore &rarr;</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 5. What a briefing covers #}
+<section class="bg-[#f3f2f4]">
+  <div class="mx-auto grid max-w-[1400px] gap-10 px-5 py-16 md:grid-cols-[0.95fr_1.05fr] md:gap-16 md:py-20">
+    <div>
+      <p class="eyebrow">What we can show you</p>
+      <h2 class="mt-3 text-[28px] font-light leading-tight text-brand md:text-[36px]">Technical briefings and demonstrations</h2>
+      <p class="mt-5 text-base leading-relaxed text-[#363940]">
+        A session can be built around one machine, a complete line or a process problem you are trying
+        to solve. Tell us the line you run and we will bring the explanation that fits it.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="{% url 'core:contact' %}" class="btn-ref btn-ref-plum">Request a demonstration</a>
+        <a href="{% url 'core:events' %}" class="btn-ref btn-ref-outline">See the programme</a>
+      </div>
+    </div>
+
+    <ul class="grid gap-3 sm:grid-cols-2 md:gap-4">
+      <li class="flex items-start gap-3 rounded-[6px] bg-white p-4 text-[13px] leading-relaxed text-[#363940]">
+        <svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-plum" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+        Sector technology briefings
+      </li>
+      <li class="flex items-start gap-3 rounded-[6px] bg-white p-4 text-[13px] leading-relaxed text-[#363940]">
+        <svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-plum" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+        Machine, line and automation demonstrations
+      </li>
+      <li class="flex items-start gap-3 rounded-[6px] bg-white p-4 text-[13px] leading-relaxed text-[#363940]">
+        <svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-plum" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+        Controls, safety and integration reviews
+      </li>
+      <li class="flex items-start gap-3 rounded-[6px] bg-white p-4 text-[13px] leading-relaxed text-[#363940]">
+        <svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-plum" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+        Installation and commissioning know-how
+      </li>
+      <li class="flex items-start gap-3 rounded-[6px] bg-white p-4 text-[13px] leading-relaxed text-[#363940]">
+        <svg viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-plum" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>
+        Operator and maintenance training
+      </li>
+      <li class="rounded-[6px] border border-dashed border-plum/40 p-4">
+        <a href="{% url 'tutorials:list' %}" class="text-[10px] font-bold uppercase tracking-[0.1em] text-plum hover:text-brand">Watch the tutorials &rarr;</a>
+        <p class="mt-2 text-[12px] leading-relaxed text-[#3b3b3b]">Recorded walkthroughs of installation, operation and maintenance.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+{# 6. Photographic band #}
+<section class="relative isolate overflow-hidden bg-brand text-white">
+  <img src="{% static 'images/products/steel.jpg' %}" alt="" width="1600" height="1067" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-30" loading="lazy">
+  <div class="mx-auto max-w-[1400px] px-5 py-16 text-center md:py-20">
+    <p class="text-[11px] font-bold uppercase tracking-[0.24em] text-accent">Talk to an engineer</p>
+    <p class="mx-auto mt-4 max-w-3xl text-[26px] font-light leading-[1.3] md:text-[34px]">
+      We can explain more about our technological approach and arrange a demonstration at any time
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="{% url 'core:contact' %}" class="btn-ref btn-ref-white">Contact our team</a>
+      <a href="{% url 'core:services' %}" class="btn-ref btn-ref-ghost">Service &amp; support</a>
+    </div>
+  </div>
+</section>
+
+{# 7. Closing call to action #}
+<section class="bg-[#f5f5f5]">
+  <div class="mx-auto flex max-w-[1400px] flex-col gap-5 px-5 py-6 md:flex-row md:items-center md:justify-between md:gap-12 md:py-7">
+    <div>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7a7a7a]">Next step</p>
+      <h2 class="mt-3 max-w-3xl text-[24px] font-light leading-[1.25] text-[#2b2b2b] md:text-[30px]">
+        Plan a machine demonstration or a site visit with our engineers
+      </h2>
+    </div>
+    <a href="{% url 'core:contact' %}" class="btn-ref btn-ref-plum shrink-0 self-start md:self-auto">Contact us</a>
+  </div>
+</section>
+
+{% endblock %}
